@@ -1,0 +1,117 @@
+import java.util.*;
+
+class Feedback {
+    int id;
+    String clientName;
+    String projectName;
+    int rating;
+    String comments;
+
+    Feedback(int id, String clientName, String projectName, int rating, String comments) {
+        this.id = id;
+        this.clientName = clientName;
+        this.projectName = projectName;
+        this.rating = rating;
+        this.comments = comments;
+    }
+}
+
+public class ClientFeedbackSystem {
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<Feedback> feedbackList = new ArrayList<>();
+    static int feedbackCount = 0;
+
+    public static void main(String[] args) {
+        while (true) {
+            System.out.println("\n---Client Feedback Management System ---");
+            System.out.println("1. Add Client Feedback");
+            System.out.println("2. View All Feedback");
+            System.out.println("3. View Average Rating");
+            System.out.println("4. Delete Feedback");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+                case 1:
+                    addFeedback();
+                    break;
+                case 2:
+                    viewFeedback();
+                    break;
+                case 3:
+                    averageRating();
+                    break;
+                case 4:
+                    deleteFeedback();
+                    break;
+                case 5:
+                    System.out.println("Exiting System...");
+                    System.exit(0);
+                default:
+                    System.out.println("Invalid Choice! Please try again.");
+            }
+        }
+    }
+
+    static void addFeedback() {
+        feedbackCount++;
+        System.out.print("Enter Client Name: ");
+        String client = sc.nextLine();
+        System.out.print("Enter Project Name: ");
+        String project = sc.nextLine();
+        System.out.print("Enter Rating (1-5): ");
+        int rating = sc.nextInt();
+        sc.nextLine();
+        System.out.print("Enter Comments: ");
+        String comments = sc.nextLine();
+
+        Feedback fb = new Feedback(feedbackCount, client, project, rating, comments);
+        feedbackList.add(fb);
+        System.out.println("Feedback Added Successfully!");
+    }
+
+    static void viewFeedback() {
+        if (feedbackList.isEmpty()) {
+            System.out.println("No feedback available!");
+            return;
+        }
+        System.out.println("\nFeedback ID | Client | Project | Rating | Comments");
+        for (Feedback f : feedbackList) {
+            System.out.println(f.id + " | " + f.clientName + " | " + f.projectName + " | " + f.rating + " | " + f.comments);
+        }
+    }
+
+    static void averageRating() {
+        if (feedbackList.isEmpty()) {
+            System.out.println("No feedback available to calculate average!");
+            return;
+        }
+        double total = 0;
+        for (Feedback f : feedbackList) {
+            total += f.rating;
+        }
+        double avg = total / feedbackList.size();
+        System.out.println("Average Client Rating: " + String.format("%.2f", avg));
+    }
+
+    static void deleteFeedback() {
+        System.out.print("Enter Feedback ID to Delete: ");
+        int id = sc.nextInt();
+        boolean found = false;
+        Iterator<Feedback> iterator = feedbackList.iterator();
+        while (iterator.hasNext()) {
+            Feedback f = iterator.next();
+            if (f.id == id) {
+                iterator.remove();
+                found = true;
+                System.out.println("Feedback Deleted Successfully!");
+                break;
+            }
+        }
+        if (!found) {
+            System.out.println("Feedback ID not found!");
+        }
+    }
+}
